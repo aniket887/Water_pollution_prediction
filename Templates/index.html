@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Quality Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <i class="fas fa-tint header-icon"></i>
+            <h1>Water Quality Prediction</h1>
+            <p>Enter the values below to predict water potability.</p>
+        </div>
+
+        <form action="/predict_waterQ" method="POST">
+            <div class="input-grid">
+                <div class="input-group">
+                    <label for="ph"><i class="fas fa-flask"></i> pH</label>
+                    <input type="number" id="ph" name="ph" placeholder="e.g., 7.0" step="0.01" required>
+                </div>
+                <div class="input-group">
+                    <label for="hardness"><i class="fas fa-gem"></i> Hardness</label>
+                    <input type="number" id="hardness" name="hardness" placeholder="e.g., 170.4" step="0.01" required>
+                </div>
+                <div class="input-group">
+                    <label for="solids"><i class="fas fa-cubes"></i> Solids (TDS)</label>
+                    <input type="number"id="solids" name="solids" placeholder="e.g., 20900" step="0.01" required>
+                </div>
+                <div class="input-group">
+                    <label for="chloramines"><i class="fas fa-atom"></i> Chloramines</label>
+                    <input type="number" id="chloramines" name="chloramines" placeholder="e.g., 7.2" step="0.01" required>
+                </div>
+                <div class="input-group">
+                    <label for="sulfate"><i class="fas fa-vial"></i> Sulfate</label>
+                    <input type="number" id="sulfate" name="sulfate" placeholder="e.g., 333.7" step="0.01" required>
+                </div>
+                <div class="input-group">
+                    <label for="conductivity"><i class="fas fa-bolt"></i> Conductivity</label>
+                    <input type="number" id="conductivity" name="conductivity" placeholder="e.g., 426.1" step="0.01" required>
+                </div>
+                <div class="input-group">
+                    <label for="organicCarbon"><i class="fas fa-leaf"></i> Organic Carbon</label>
+                    <input type="number" id="organicCarbon" name="organicCarbon" placeholder="e.g., 13.9" step="0.01" required>
+                </div>
+                <div class="input-group">
+                    <label for="trihalomethanes"><i class="fas fa-biohazard"></i> Trihalomethanes</label>
+                    <input type="number" id="trihalomethanes" name="trihalomethanes" placeholder="e.g., 66.3" step="0.01" required>
+                </div>
+                <div class="input-group">
+                    <label for="turbidity"><i class="fas fa-cloud"></i> Turbidity</label>
+                    <input type="number" id="turbidity" name="turbidity" placeholder="e.g., 3.9" step="0.01" required>
+                </div>
+            </div>
+            <button type="submit" class="predict-button">
+                <i class="fas fa-chart-line"></i> Predict Potability
+            </button>
+        </form>
+    </div>
+</body>
+</html>
